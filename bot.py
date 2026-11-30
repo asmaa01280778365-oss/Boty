@@ -8,11 +8,17 @@ from __future__ import annotations
 import logging
 
 from telegram import BotCommand, Update
-from telegram.ext import Application, ApplicationBuilder
+from telegram.ext import (
+    Application,
+    ApplicationBuilder,
+    CallbackQueryHandler,
+    CommandHandler,
+)
 
 import config
 from db import Database
 from handlers import admin, common, download
+from myfeature import show_menu, on_click  # الميزة الجديدة
 
 log = logging.getLogger(__name__)
 
@@ -81,6 +87,10 @@ def build_application(token: str | None = None, db_path: str | None = None) -> A
     common.register(app)
     download.register(app)
     admin.register(app)
+
+    # الميزة الجديدة (قايمة + زرار)
+    app.add_handler(CommandHandler("menu", show_menu))
+    app.add_handler(CallbackQueryHandler(on_click, pattern="^my_btn$"))
     return app
 
 
