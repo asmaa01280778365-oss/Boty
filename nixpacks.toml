@@ -1,0 +1,3 @@
+# ffmpeg لازم لدمج الصوت مع الفيديو ولتحويل MP3
+[phases.setup]
+nixPkgs = ["ffmpeg"]
