@@ -12,7 +12,7 @@ from telegram.ext import Application, ApplicationBuilder
 
 import config
 from db import Database
-from handlers import admin, common, download, myfeature
+from handlers import admin, common, download
 
 log = logging.getLogger(__name__)
 
@@ -81,9 +81,6 @@ def build_application(token: str | None = None, db_path: str | None = None) -> A
     common.register(app)
     download.register(app)
     admin.register(app)
-
-    # الميزة الجديدة (قايمة + زرار)
-    myfeature.register(app)
     return app
 
 
